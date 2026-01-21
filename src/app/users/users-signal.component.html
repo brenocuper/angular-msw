@@ -1,0 +1,35 @@
+<form (ngSubmit)="submit()" style="display: flex; gap: 8px; margin-bottom: 12px">
+  <input
+    name="firstName"
+    placeholder="First name"
+    [(ngModel)]="firstName"
+    [disabled]="usersService.saving()"
+  />
+  <input
+    name="lastName"
+    placeholder="Last name"
+    [(ngModel)]="lastName"
+    [disabled]="usersService.saving()"
+  />
+  <button
+    type="submit"
+    [disabled]="usersService.saving() || !firstName.trim() || !lastName.trim()"
+  >
+    {{ usersService.saving() ? "Salvando…" : "Criar" }}
+  </button>
+</form>
+
+@if (usersService.error()) {
+  <div style="color: #b91c1c; margin-bottom: 12px">
+    {{ usersService.error() }}
+  </div>
+}
+
+@if (usersService.loading()) {
+  <div>Carregando…</div>
+}
+
+@for (user of users(); track user.id) {
+  <div>{{ user.firstName }} {{ user.lastName }}</div>
+}
+

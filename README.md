@@ -1,27 +1,46 @@
-# App1
+# MSW + Angular Playground
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.0.
+Playground to learn and experiment with **MSW (Mock Service Worker)** in an
+**Angular (standalone)** app, including a “data layer” with **`@msw/data`** and
+examples of mock architecture (handlers/resolvers/db).
 
-## Development server
+## What’s included
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- MSW enabled only in **dev mode** (`src/main.ts`) intercepting app requests.
+- Mocked endpoints:
+  - `GET /users`
+  - `POST /users` (validates `firstName`/`lastName`)
+- In-memory mock DB with `@msw/data` + `persist()` (persistence across reloads via `localStorage`, browser-only).
+- Angular consumption example using **Service + `users$` + `async` pipe**:
+  - `src/app/users.service.ts`
+  - `src/app/app.component.ts`
+  - `src/app/app.component.html`
 
-## Code scaffolding
+## Run the project
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+pnpm install
+pnpm start
+```
 
-## Build
+If `pnpm` blocks build scripts (e.g. `esbuild`), run:
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+pnpm approve-builds
+```
 
-## Running unit tests
+Then open `http://localhost:4200`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Where to look
 
-## Running end-to-end tests
+- Mocks: `src/mocks`
+  - Worker: `src/mocks/browser.ts`
+  - Handlers: `src/mocks/handlers`
+  - Resolvers: `src/mocks/resolvers`
+  - DB/Seeds: `src/mocks/db`
+- MSW Service Worker: `public/mockServiceWorker.js`
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Playground documentation
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- From-scratch setup: `docs/msw-setup.md`
+- How to create/organize mocks: `docs/msw-usage.md`
